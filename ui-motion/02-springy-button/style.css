@@ -1,0 +1,580 @@
+:root {
+  /* Swiss-Editorial Warm Alabaster Palette (mriswan.my.id) */
+  --bg: #efe8dd;
+  --card: #f7f3ec;
+  --muted: #e5ddd0;
+  --border: #d8cfc2;
+  --text: #303841;
+  --muted-text: #5a646e;
+  --code-bg: #303841;
+  --code-text: #efe8dd;
+  --accent: #ff5722;
+  --accent-text: #d84315;
+  --on-accent: #141c25;
+  --secondary: #76abae;
+  --secondary-text: #2b6468;
+
+  /* Kurva Spring Aktif (bisa diubah lewat toolbar switcher) */
+  --spring-ease: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --spring-duration: 420ms;
+  --press-duration: 90ms;
+
+  /* True Physics Spring via CSS linear() (multi-pantulan) */
+  --linear-spring: linear(
+    0,
+    0.009,
+    0.035 2.1%,
+    0.141,
+    0.281 6.7%,
+    0.723 12.9%,
+    0.938 16.7%,
+    1.017,
+    1.077,
+    1.121,
+    1.149 24.3%,
+    1.159,
+    1.163,
+    1.161,
+    1.154 29.9%,
+    1.129 32.8%,
+    1.051 39.6%,
+    1.017 43.1%,
+    0.991,
+    0.977 51%,
+    0.974 53.8%,
+    0.975 57.1%,
+    0.997 69.8%,
+    1.003 76.9%,
+    1.004 83.8%,
+    1
+  );
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  background-color: var(--bg);
+  background-image: radial-gradient(var(--border) 1.25px, transparent 1.25px);
+  background-size: 28px 28px;
+  color: var(--text);
+  display: grid;
+  place-items: center;
+  padding: 2.25rem 1.25rem;
+}
+
+.page {
+  width: min(940px, 100%);
+  display: grid;
+  gap: 1.5rem;
+}
+
+.header {
+  display: grid;
+  gap: 0.65rem;
+}
+
+.badge {
+  width: fit-content;
+  font-family: "JetBrains Mono", "Cascadia Code", Consolas, monospace;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-text);
+  background: rgba(255, 87, 34, 0.12);
+  border: 1px solid rgba(216, 67, 21, 0.32);
+  padding: 0.32rem 0.78rem;
+  border-radius: 999px;
+}
+
+.header h1 {
+  font-family: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+  font-size: clamp(1.75rem, 3.6vw, 2.5rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+.header p {
+  color: var(--muted-text);
+  line-height: 1.62;
+  max-width: 64ch;
+}
+
+.header code,
+.demo-card code {
+  font-family: "JetBrains Mono", Consolas, monospace;
+  font-size: 0.88em;
+  padding: 0.12rem 0.4rem;
+  border-radius: 6px;
+  background: var(--muted);
+  color: var(--text);
+}
+
+/* Toolbar Preset Kurva */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.75rem 0.9rem;
+  border-radius: 16px;
+  background: var(--card);
+  border: 1.5px solid var(--border);
+}
+
+.curve-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.curve-tab {
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--muted-text);
+  font-family: "JetBrains Mono", Consolas, monospace;
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 0.5rem 0.85rem;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.curve-tab:hover {
+  background: var(--muted);
+  color: var(--text);
+}
+
+.curve-tab.is-active {
+  background: var(--accent);
+  color: var(--on-accent);
+  border-color: var(--accent-text);
+}
+
+.slowmo-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border: 1.5px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  font-family: "JetBrains Mono", Consolas, monospace;
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 0.5rem 0.9rem;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.slowmo-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--muted-text);
+  transition: background-color 0.2s ease, transform 0.25s var(--spring-ease);
+}
+
+.slowmo-toggle[aria-pressed="true"] {
+  background: var(--code-bg);
+  color: var(--code-text);
+  border-color: var(--code-bg);
+}
+
+.slowmo-toggle[aria-pressed="true"] .slowmo-dot {
+  background: var(--accent);
+  transform: scale(1.25);
+}
+
+/* Preset Kurva pada Container Demo */
+.demo-grid[data-curve="ease"] {
+  --spring-ease: ease-out;
+  --spring-duration: 240ms;
+}
+
+.demo-grid[data-curve="bezier"] {
+  --spring-ease: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --spring-duration: 420ms;
+}
+
+.demo-grid[data-curve="linear-spring"] {
+  --spring-ease: var(--linear-spring);
+  --spring-duration: 720ms;
+}
+
+.demo-grid.is-slowmo {
+  --spring-duration: 1400ms;
+  --press-duration: 260ms;
+}
+
+/* Grid 4 Kartu Demo */
+.demo-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.15rem;
+}
+
+.demo-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 1.35rem;
+  border-radius: 18px;
+  background: var(--card);
+  border: 1.5px solid var(--border);
+  box-shadow: 0 12px 28px rgba(48, 56, 65, 0.06);
+}
+
+.card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: "JetBrains Mono", Consolas, monospace;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.card-num {
+  color: var(--accent-text);
+  background: rgba(255, 87, 34, 0.12);
+  padding: 0.2rem 0.55rem;
+  border-radius: 8px;
+}
+
+.card-label {
+  color: var(--muted-text);
+}
+
+.demo-card h2 {
+  font-family: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+  font-size: 1.15rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.demo-card p {
+  font-size: 0.9rem;
+  line-height: 1.52;
+  color: var(--muted-text);
+}
+
+.stage {
+  margin-top: auto;
+  padding: 1.65rem 1rem 1.25rem;
+  border-radius: 14px;
+  background: var(--bg);
+  border: 1px dashed var(--border);
+  display: grid;
+  place-items: center;
+}
+
+/* =========================================================
+   1. TEKAN CEPAT DI :active (SQUASH RESPONSE)
+   Durasi singkat saat ditekan agar terasa responsif instan
+   ========================================================= */
+.btn-spring {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  border: none;
+  border-radius: 14px;
+  padding: 0.92rem 1.55rem;
+  font-family: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+  font-size: 0.98rem;
+  font-weight: 800;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transform: translateY(0) scale(1);
+
+  /* =========================================================
+     2. PANTULAN BALIK DENGAN CUBIC-BEZIER / LINEAR() SPRING
+     Nilai Y > 1 pada cubic-bezier menciptakan efek overshoot
+     ========================================================= */
+  transition: transform var(--spring-duration) var(--spring-ease),
+    box-shadow var(--spring-duration) var(--spring-ease),
+    background-color 0.2s ease;
+}
+
+.btn-spring:hover {
+  transform: translateY(-3px) scale(1.04);
+}
+
+.btn-spring:active,
+.btn-spring.is-pressed {
+  transform: translateY(2px) scale(0.92);
+  transition-duration: var(--press-duration);
+  transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+
+.btn-spring:focus-visible,
+.btn-pushable:focus-visible,
+.curve-tab:focus-visible,
+.slowmo-toggle:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Varian 1: Primary Vermilion (Kontras WCAG AA: #141C25 di atas #FF5722) */
+.btn-primary {
+  background: var(--accent);
+  color: var(--on-accent);
+  box-shadow: 0 10px 22px rgba(255, 87, 34, 0.28);
+}
+
+.btn-primary:hover {
+  box-shadow: 0 16px 30px rgba(255, 87, 34, 0.34);
+}
+
+.btn-primary:active,
+.btn-primary.is-pressed {
+  box-shadow: 0 4px 10px rgba(255, 87, 34, 0.24);
+}
+
+.btn-arrow {
+  transition: transform var(--spring-duration) var(--spring-ease);
+}
+
+.btn-primary:hover .btn-arrow {
+  transform: translateX(4px);
+}
+
+/* =========================================================
+   3. TRUE PHYSICS SPRING DENGAN CSS linear()
+   Multi-pantulan kenyal layaknya pegas sungguhan
+   ========================================================= */
+.btn-elastic {
+  background: var(--secondary);
+  color: var(--on-accent);
+  box-shadow: 0 10px 22px rgba(43, 100, 104, 0.24);
+  transition: transform 720ms var(--linear-spring),
+    box-shadow 420ms ease;
+}
+
+.demo-grid[data-curve="ease"] .btn-elastic {
+  transition: transform var(--spring-duration) var(--spring-ease),
+    box-shadow 240ms ease;
+}
+
+.demo-grid.is-slowmo .btn-elastic {
+  transition-duration: 1400ms;
+}
+
+.btn-elastic:hover {
+  transform: scale(1.08, 0.95);
+}
+
+.btn-elastic:active,
+.btn-elastic.is-pressed {
+  transform: scale(0.9, 1.07);
+  transition-duration: var(--press-duration);
+  transition-timing-function: ease-out;
+}
+
+/* Varian 3: 3D Pushable Tactile */
+.btn-pushable {
+  position: relative;
+  border: none;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.pushable-edge {
+  position: absolute;
+  inset: 0;
+  border-radius: 14px;
+  background: #1c2228;
+  transform: translateY(6px);
+}
+
+.pushable-front {
+  position: relative;
+  display: block;
+  padding: 0.9rem 1.55rem;
+  border-radius: 14px;
+  background: var(--code-bg);
+  color: var(--code-text);
+  font-family: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+  font-size: 0.96rem;
+  font-weight: 800;
+  transform: translateY(-2px);
+  transition: transform var(--spring-duration) var(--spring-ease);
+}
+
+.btn-pushable:hover .pushable-front {
+  transform: translateY(-5px);
+}
+
+.btn-pushable:active .pushable-front,
+.btn-pushable.is-pressed .pushable-front {
+  transform: translateY(4px);
+  transition-duration: var(--press-duration);
+  transition-timing-function: ease-out;
+}
+
+/* Varian 4: Like + Independent Icon Spring Pop */
+.btn-like {
+  background: var(--card);
+  color: var(--text);
+  border: 1.5px solid var(--border);
+  box-shadow: 0 8px 18px rgba(48, 56, 65, 0.08);
+}
+
+.btn-like.is-liked {
+  border-color: var(--accent-text);
+  background: rgba(255, 87, 34, 0.12);
+}
+
+.like-icon {
+  color: var(--accent-text);
+  transition: transform var(--spring-duration) var(--spring-ease),
+    fill 0.2s ease;
+}
+
+.btn-like.is-liked .like-icon {
+  fill: var(--accent);
+  color: var(--accent);
+}
+
+.btn-like.is-popping .like-icon {
+  animation: icon-pop var(--spring-duration) var(--spring-ease);
+}
+
+.like-count {
+  font-family: "JetBrains Mono", Consolas, monospace;
+  font-size: 0.86rem;
+  font-weight: 800;
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  background: var(--muted);
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes icon-pop {
+  0% {
+    transform: scale(0.75) rotate(-10deg);
+  }
+  55% {
+    transform: scale(1.36) rotate(8deg);
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+/* Live CSS Inspector */
+.inspector {
+  padding: 1rem 1.2rem;
+  border-radius: 16px;
+  background: var(--card);
+  border: 1.5px solid var(--border);
+  display: grid;
+  gap: 0.65rem;
+}
+
+.inspector-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-family: "JetBrains Mono", Consolas, monospace;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.inspector-title {
+  color: var(--muted-text);
+}
+
+.inspector-status {
+  color: var(--accent-text);
+}
+
+.inspector-code {
+  background: var(--code-bg);
+  color: var(--code-text);
+  padding: 0.9rem 1rem;
+  border-radius: 12px;
+  font-family: "JetBrains Mono", Consolas, monospace;
+  font-size: 0.86rem;
+  overflow-x: auto;
+  line-height: 1.5;
+}
+
+.hint {
+  font-size: 0.86rem;
+  color: var(--muted-text);
+  text-align: center;
+  line-height: 1.6;
+}
+
+.hint kbd {
+  font-family: "JetBrains Mono", Consolas, monospace;
+  font-size: 0.78rem;
+  padding: 0.14rem 0.45rem;
+  border-radius: 6px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+
+/* Responsive Mobile (375px+) */
+@media (max-width: 720px) {
+  .demo-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .curve-group {
+    justify-content: space-between;
+  }
+
+  .curve-tab {
+    flex: 1 1 auto;
+    text-align: center;
+  }
+}
+
+/* Aksesibilitas: Hormati prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  .btn-spring,
+  .btn-elastic,
+  .btn-arrow,
+  .pushable-front,
+  .like-icon,
+  .slowmo-dot {
+    transition: background-color 0.15s ease, opacity 0.15s ease !important;
+    animation: none !important;
+  }
+
+  .btn-spring:hover,
+  .btn-spring:active,
+  .btn-elastic:hover,
+  .btn-elastic:active,
+  .btn-pushable:hover .pushable-front,
+  .btn-pushable:active .pushable-front {
+    transform: none !important;
+  }
+}

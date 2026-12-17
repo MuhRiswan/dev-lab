@@ -1,0 +1,31 @@
+# System & dependencies
+node_modules/
+.DS_Store
+Thumbs.db
+*.log
+dist/
+.vite/
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# =========================================================
+# PRIVATE CONTENT PRODUCTION PIPELINE (LOCAL ONLY)
+# Hanya folder kode demo publik (ui-motion/, web-security/,
+# react/, vue/, js-ts/, dll.) yang dipublikasikan ke GitHub.
+# Semua video render, script konten, caption sosmed, studio
+# Remotion, aset branding, dan agent rules/backlog tetap
+# privat secara lokal.
+# =========================================================
+**/output/
+*.mp4
+*.mov
+*.webm
+**/video-brief.md
+**/social-posts.md
+video-studio/
+branding/
+AGENTS.md
+.agents/

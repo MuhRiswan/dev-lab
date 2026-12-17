@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>01 — Interactive Image Hotspot | UI Motion Lab</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="header">
+        <span class="badge">UI Motion Lab · #01</span>
+        <h1>Interactive Image Hotspot</h1>
+        <p>
+          Arahkan kursor atau klik titik pin untuk melihat detail tiap perangkat
+          di meja kerja developer. Posisi pin selalu terkunci presisi di segala
+          ukuran layar menggunakan koordinat persentase CSS.
+        </p>
+      </header>
+
+      <!-- Container dengan aspect-ratio agar koordinat % selalu presisi -->
+      <section class="hotspot-stage" aria-label="Interactive Developer Desk Setup">
+        <img
+          src="./assets/desk-setup.jpg"
+          alt="Minimalist developer desk setup with ultrawide monitor, laptop, mechanical keyboard, and architectural desk lamp"
+          class="hotspot-image"
+        />
+
+        <!-- Hotspot 1: Ultrawide Monitor -->
+        <div
+          class="hotspot"
+          style="--x: 50%; --y: 47%;"
+          data-align="center"
+        >
+          <button
+            type="button"
+            class="hotspot-pin"
+            aria-label="Detail Ultrawide Monitor"
+            aria-expanded="false"
+          >
+            <span class="hotspot-ring" aria-hidden="true"></span>
+            <span class="hotspot-dot" aria-hidden="true"></span>
+          </button>
+
+          <article class="hotspot-card" role="region" aria-label="Ultrawide Monitor">
+            <span class="card-tag">Display</span>
+            <h2>34" Ultrawide IPS Monitor</h2>
+            <p>WQHD 3440×1440 · 100Hz · USB-C 90W Power Delivery + Monitor Arm.</p>
+            <div class="card-meta">
+              <span class="price">Rp 6.800.000</span>
+              <span class="pill">Code + Preview</span>
+            </div>
+          </article>
+        </div>
+
+        <!-- Hotspot 2: Mechanical Keyboard -->
+        <div
+          class="hotspot"
+          style="--x: 50%; --y: 78%;"
+          data-align="center"
+        >
+          <button
+            type="button"
+            class="hotspot-pin"
+            aria-label="Detail Mechanical Keyboard"
+            aria-expanded="false"
+          >
+            <span class="hotspot-ring" aria-hidden="true"></span>
+            <span class="hotspot-dot" aria-hidden="true"></span>
+          </button>
+
+          <article class="hotspot-card" role="region" aria-label="Mechanical Keyboard">
+            <span class="card-tag">Input</span>
+            <h2>75% Custom Mechanical Keyboard</h2>
+            <p>Gasket mount, rotary knob, tactile switches &amp; PBT keycaps.</p>
+            <div class="card-meta">
+              <span class="price">Rp 1.450.000</span>
+              <span class="pill">Hot-Swap</span>
+            </div>
+          </article>
+        </div>
+
+        <!-- Hotspot 3: Laptop on Stand -->
+        <div
+          class="hotspot"
+          style="--x: 18%; --y: 57%;"
+          data-align="left"
+        >
+          <button
+            type="button"
+            class="hotspot-pin"
+            aria-label="Detail Developer Laptop"
+            aria-expanded="false"
+          >
+            <span class="hotspot-ring" aria-hidden="true"></span>
+            <span class="hotspot-dot" aria-hidden="true"></span>
+          </button>
+
+          <article class="hotspot-card" role="region" aria-label="Developer Laptop">
+            <span class="card-tag">Workstation</span>
+            <h2>14" Pro Laptop + Aluminum Stand</h2>
+            <p>Layar sekunder khusus live preview UI &amp; dokumentasi API.</p>
+            <div class="card-meta">
+              <span class="price">Rp 24.500.000</span>
+              <span class="pill">Primary Dev</span>
+            </div>
+          </article>
+        </div>
+
+        <!-- Hotspot 4: Architectural Desk Lamp -->
+        <div
+          class="hotspot"
+          style="--x: 79%; --y: 43%;"
+          data-align="right"
+        >
+          <button
+            type="button"
+            class="hotspot-pin"
+            aria-label="Detail Architectural Desk Lamp"
+            aria-expanded="false"
+          >
+            <span class="hotspot-ring" aria-hidden="true"></span>
+            <span class="hotspot-dot" aria-hidden="true"></span>
+          </button>
+
+          <article class="hotspot-card" role="region" aria-label="Architectural Desk Lamp">
+            <span class="card-tag">Lighting</span>
+            <h2>Minimalist Swing Desk Lamp</h2>
+            <p>Warm 3000K LED untuk mengurangi eye strain saat ngoding malam.</p>
+            <div class="card-meta">
+              <span class="price">Rp 520.000</span>
+              <span class="pill">Warm 3000K</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <footer class="hint">
+        Tips: Coba ubah ukuran jendela browser — posisi pin tetap menempel tepat
+        di tiap objek. Tekan <kbd>Esc</kbd> untuk menutup tooltip aktif.
+      </footer>
+    </main>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
